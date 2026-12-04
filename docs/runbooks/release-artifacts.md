@@ -19,7 +19,8 @@ Preparation is reversible and does not publish. Source checks and a pinned build
 produce a wheel, source distribution, and SHA256SUMS in the `reviewed-dist`
 Actions artifact. A tag push or manual preparation never requests a PyPI token.
 Bootstrap tools with `bootstrap-requirements.txt` before the hashed build tools.
-Record the source commit and the SOURCE_DATE_EPOCH in `.github/source-date-epoch.txt`.
+`.github/source-date-epoch.txt` holds only the SOURCE_DATE_EPOCH; preparation records the
+package source commit in the workflow run's step summary.
 That tracked epoch controls wheel timestamps; `normalize_sdist.py` also removes
 tar/gzip timestamp and builder-identity variation without changing file payloads.
 Run that normalizer on the built source distribution before writing SHA256SUMS.
